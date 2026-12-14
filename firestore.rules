@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // One profile per account. Customers can't give themselves the admin role.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+                    && !('role' in request.resource.data);
+      allow update, delete: if false;   // edit roles in the Firebase console
+    }
+
+    // Sold-out flags. Anyone can read; only admins can change.
+    match /menu/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Orders: customers create and read their own; admins read all and update status.
+    match /orders/{orderId} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.status == 'preparing';
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // Order number counter (PT-1001, PT-1002, ...). Can only go up by one.
+    match /counters/orders {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.next == 1001;
+      allow update: if signedIn() && request.resource.data.next == resource.data.next + 1;
+    }
+  }
+}

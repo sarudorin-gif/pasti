@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Past Till · Premium taste. Budget price.</title>
+  <meta name="description" content="Fresh pastil, big flavor, and a price that feels just right. Order online, cash on delivery around Bagong Silangan, Batasan and Litex." />
+  <meta name="theme-color" content="#FFF4E8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Desktop + mobile top bar (hidden on the log in / sign up screens) -->
+  <header class="topbar" id="topbar" hidden>
+    <div class="container topbar-inner">
+      <a href="#home" class="logo">Past Till</a>
+      <nav class="topnav" aria-label="Main">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#menu" data-nav="menu">Order Now</a>
+        <a href="#location" data-nav="location">Location</a>
+        <a href="#orders" data-nav="orders">My Orders</a>
+      </nav>
+      <div class="topbar-right">
+        <a href="#cart" class="cart-link">Cart <span id="cartCount">0</span></a>
+        <button class="greeting" id="greeting" type="button" title="Log out"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-banner" id="demoBanner" hidden>
+    Demo mode: data is saved in this browser only. Add your Firebase config in <code>js/firebase-config.js</code> to go live.
+  </div>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer" id="footer" hidden>
+    <div class="container footer-inner">
+      <div>
+        <div class="logo logo-sm">Past Till</div>
+        <p class="muted small">Big flavor, always sulit.</p>
+      </div>
+      <div>
+        <p class="small">Eagle Street, Bagong Silangan</p>
+        <p class="muted xsmall">© Past Till</p>
+      </div>
+      <div class="footer-btns">
+        <a href="#admin" class="btn btn-outline">Admin</a>
+        <button type="button" class="btn btn-outline" id="logoutBtn">Log out</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom tab bar -->
+  <nav class="tabbar" id="tabbar" aria-label="Main" hidden>
+    <a href="#home" data-nav="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/></svg><span>Home</span>
+    </a>
+    <a href="#menu" data-nav="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6M14 6h6M4 12h6M14 12h6M4 18h6M14 18h6"/></svg><span>Order</span>
+    </a>
+    <a href="#cart" data-nav="cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg><span>Cart</span>
+    </a>
+    <a href="#orders" data-nav="orders">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5V12h7.5"/></svg><span>Orders</span>
+    </a>
+    <a href="#location" data-nav="location">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></svg><span>Location</span>
+    </a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/backend.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
